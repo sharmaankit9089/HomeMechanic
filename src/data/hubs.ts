@@ -1,0 +1,148 @@
+import type { ServiceHub } from '@/types';
+
+export const SERVICE_HUBS: readonly ServiceHub[] = [
+  {
+    slug: 'north-delhi',
+    name: 'North Delhi',
+    x: 205,
+    y: 86,
+    labelOffsetY: -13,
+    eta: '20 min ETA',
+    etaMinutes: 20,
+    mechanics: 44,
+    note: 'Rohini, Pitampura, Model Town & Civil Lines',
+    landmarks: ['Model Town', 'Pitampura', 'Rohini', 'Shalimar Bagh', 'Civil Lines'],
+    seoIntro:
+      'Skip traffic to the service lane. Our North Delhi vans handle periodic maintenance, AC tuning, brake jobs, and electrical diagnostics right outside your home.',
+    postalCode: '110009',
+    lat: 28.7041,
+    lng: 77.1725,
+  },
+  {
+    slug: 'south-delhi',
+    name: 'South Delhi',
+    x: 255,
+    y: 215,
+    labelOffsetY: 22,
+    eta: '15 min ETA',
+    etaMinutes: 15,
+    mechanics: 68,
+    note: 'GK-1 hub · Defence Colony, CR Park, Saket & Vasant Vihar',
+    landmarks: ['Greater Kailash-1 & 2', 'CR Park', 'Defence Colony', 'Saket', 'Vasant Vihar'],
+    seoIntro:
+      'Based out of Greater Kailash-1, our flagship South Delhi team cares for German luxury sedans, SUVs, and daily drives with 15-minute response windows.',
+    postalCode: '110048',
+    lat: 28.5494,
+    lng: 77.2342,
+  },
+  {
+    slug: 'east-delhi',
+    name: 'East Delhi',
+    x: 345,
+    y: 138,
+    labelOffsetY: -13,
+    eta: '20 min ETA',
+    etaMinutes: 20,
+    mechanics: 42,
+    note: 'Preet Vihar, Mayur Vihar, Karkardooma & Laxmi Nagar',
+    landmarks: ['Preet Vihar', 'Mayur Vihar', 'Karkardooma', 'Patparganj', 'Laxmi Nagar'],
+    seoIntro:
+      'Reliable at-home servicing across East Delhi — bringing genuine filters, battery testing rigs, and OBD-II scanners straight to your apartment bay.',
+    postalCode: '110092',
+    lat: 28.6279,
+    lng: 77.2995,
+  },
+  {
+    slug: 'west-delhi',
+    name: 'West Delhi',
+    x: 130,
+    y: 162,
+    labelOffsetY: -13,
+    eta: '18 min ETA',
+    etaMinutes: 18,
+    mechanics: 48,
+    note: 'Punjabi Bagh, Janakpuri, Rajouri Garden & Dwarka',
+    landmarks: ['Punjabi Bagh', 'Rajouri Garden', 'Janakpuri', 'Paschim Vihar', 'Dwarka'],
+    seoIntro:
+      'From quick jump-starts in basement parking to full oil-and-filter services and eco detailing, our West Delhi crew keeps your week uninterrupted.',
+    postalCode: '110027',
+    lat: 28.6469,
+    lng: 77.1183,
+  },
+  {
+    slug: 'noida',
+    name: 'Noida',
+    x: 392,
+    y: 202,
+    labelOffsetY: -15,
+    eta: '18 min ETA',
+    etaMinutes: 18,
+    mechanics: 59,
+    note: 'Sector 18, 62, 75, 137 & Noida Expressway',
+    landmarks: ['Sector 18', 'Sector 62', 'Sector 75', 'Sector 137', 'Noida Expressway'],
+    seoIntro:
+      'Stationed along key Noida sectors and the Expressway for crisp 90-minute driveway maintenance, AC recharges, brake swaps, and urgent breakdowns.',
+    postalCode: '201301',
+    lat: 28.5355,
+    lng: 77.391,
+  },
+  {
+    slug: 'gurugram',
+    name: 'Gurugram',
+    x: 145,
+    y: 278,
+    labelOffsetY: 22,
+    eta: '15 min ETA',
+    etaMinutes: 15,
+    mechanics: 72,
+    note: 'Workshop at Sec 61 · DLF Ph 1–5 & Golf Course Rd',
+    landmarks: ['Sector 61 Legacy Workshop', 'DLF Phase 1–5', 'Golf Course Road', 'Sohna Road', 'Cyber Hub'],
+    seoIntro:
+      'Our strongest hub in NCR — rapid doorstep vans across DLF & Golf Course Road paired with full paint-booth and lift bays in Sector 61, Ullahawas.',
+    postalCode: '122098',
+    lat: 28.4089,
+    lng: 77.0928,
+  },
+  {
+    slug: 'faridabad',
+    name: 'Faridabad',
+    x: 300,
+    y: 312,
+    labelOffsetY: 22,
+    eta: '22 min ETA',
+    etaMinutes: 22,
+    mechanics: 41,
+    note: 'Sector 15, 21C, Greater Faridabad & Mathura Rd',
+    landmarks: ['Sector 15', 'Sector 21C', 'NIT Faridabad', 'Greater Faridabad', 'Mathura Road'],
+    seoIntro:
+      'Clear pricing, sealed OEM spares, and experienced technicians arriving at your Faridabad driveway with written warranty coverage.',
+    postalCode: '121007',
+    lat: 28.4089,
+    lng: 77.3178,
+  },
+  {
+    slug: 'greater-noida',
+    name: 'Greater Noida',
+    x: 440,
+    y: 285,
+    labelOffsetY: 22,
+    eta: '24 min ETA',
+    etaMinutes: 24,
+    mechanics: 36,
+    note: 'Pari Chowk, Alpha/Gamma Sectors & Noida Extension',
+    landmarks: ['Pari Chowk', 'Alpha & Gamma Sectors', 'Knowledge Park', 'Noida Extension'],
+    seoIntro:
+      'Dependable home and office car maintenance across Greater Noida, Pari Chowk, and Noida Extension — complete with photo-backed job cards.',
+    postalCode: '201310',
+    lat: 28.4744,
+    lng: 77.504,
+  },
+] as const;
+
+export function getHubBySlug(slug: string): ServiceHub | undefined {
+  return SERVICE_HUBS.find((hub) => hub.slug === slug);
+}
+
+export function getHubByName(name: string): ServiceHub | undefined {
+  return SERVICE_HUBS.find((hub) => hub.name === name);
+}
