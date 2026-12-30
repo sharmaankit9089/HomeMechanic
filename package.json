@@ -1,8 +1,8 @@
 {
-  "name": "homemechanic-web",
+  "name": "drivemechanic-web",
   "version": "1.0.0",
   "private": true,
-  "description": "HomeMechanic — Production Next.js App Router website with programmatic local SEO, interactive upfront pricing, AI CarBuddy diagnostics, and booking wizard.",
+  "description": "DriveMechanic — Production Next.js App Router website with programmatic local SEO, interactive quote builder, AI CarBuddy diagnostics, and booking wizard.",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",

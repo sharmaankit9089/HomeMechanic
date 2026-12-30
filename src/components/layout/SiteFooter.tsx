@@ -124,7 +124,7 @@ export function SiteFooter() {
 
         <div className="footer-bottom">
           <p>
-            ©2026 Home-Mechanic. All rights reserved. {SITE_CONFIG.legalName}
+            ©2026 DriveMechanic. All rights reserved.
           </p>
           <div className="footer-legal">
             <Link href="/#faq">Privacy Policy</Link>

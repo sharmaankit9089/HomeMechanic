@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { BookTrigger } from '@/components/ui/ActionTriggers';
 
 export function HybridBannerSection() {
@@ -7,31 +8,29 @@ export function HybridBannerSection() {
       <div className="container">
         <div className="hybrid-banner">
           <div className="hybrid-banner-copy">
-            <p className="eyebrow eyebrow-sun">HYBRID PLATFORM · DOORSTEP + WORKSHOP</p>
-            <h2>Apne time pe service — ya hamari Legacy Workshop mein.</h2>
+            <p className="eyebrow eyebrow-sun">MOBILE VAN + FULL WORKSHOP BAY</p>
+            <h2>Routine care at home. Heavy repairs in our bay.</h2>
             <p>
-              300+ repairs handled right at your driveway by our mobile vans. For major denting,
-              paint &amp; luxury overhauls, book a bay at our Sector 61 Gurugram workshop.
+              Our equipped service vans handle oil changes, batteries, brakes, AC tuning, and OBD
+              scans right where you park — while major paintwork, clutch, and suspension jobs go
+              straight into our clean Sector 61 Gurugram facility.
             </p>
             <div className="hybrid-banner-actions">
-              <BookTrigger
-                prefill={{ service: 'Doorstep Periodic Service', mode: 'doorstep' }}
-                className="btn btn-sun"
-              >
-                Book Doorstep Van →
-              </BookTrigger>
+              <Link href="/booking/service-selection" className="btn btn-sun">
+                Get Free Quote →
+              </Link>
               <BookTrigger
                 prefill={{ service: 'Workshop Bay Service', mode: 'workshop' }}
                 className="btn btn-ghost-light"
               >
-                Book Workshop Bay
+                Reserve Workshop Bay
               </BookTrigger>
             </div>
           </div>
           <div className="hybrid-banner-media">
             <Image
               src="/images/workshop-van.jpg"
-              alt="HomeMechanic purple and golden-yellow striped mobile workshop van parked outside a modern residence next to a black sedan"
+              alt="DriveMechanic purple and golden-yellow striped mobile workshop van parked next to a black sedan"
               width={900}
               height={506}
               sizes="(max-width: 64rem) 100vw, 42vw"

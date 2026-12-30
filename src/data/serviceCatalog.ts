@@ -197,7 +197,7 @@ export const SERVICE_CATALOG: readonly ServiceCategoryPageData[] = [
       'Computerized color-matched denting and painting performed inside our dust-free spray booth at Sector 61, Gurugram Legacy Workshop.',
     seoTitle: 'Car Denting & Painting — Bumper, Panel & Full Body Paint',
     seoDescription:
-      'Precision car dent removal, bumper painting, panel repainting, alloy wheel painting & full body paint at Home Mechanic’s dust-free workshop.',
+      'Precision car dent removal, bumper painting, panel repainting, alloy wheel painting & full body paint at DriveMechanic’s dust-free workshop.',
     pastelClass: 'pastel-peach',
     icon: 'wrench',
     heroImage: '/images/workshop-van.jpg',

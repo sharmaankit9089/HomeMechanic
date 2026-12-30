@@ -4,7 +4,7 @@ import { AwardIcon, ShieldCheckIcon, TruckIcon } from '@/components/ui/Icons';
 
 export function WhyHomeMechanicSection() {
   return (
-    <section className="section" id="why-home-mechanic">
+    <section className="section" id="why-drive-mechanic">
       <div className="container">
         <div className="section-head-center">
           <p className="eyebrow">BEST OF BOTH WORLDS</p>

@@ -119,7 +119,7 @@ export function HeroSection() {
           <div className="hero-photo-frame">
             <Image
               src="/images/hero-mechanic.jpg"
-              alt="Home Mechanic technician reviewing a digital inspection report beside a luxury SUV and mobile workshop van"
+              alt="DriveMechanic technician reviewing a digital inspection report beside a luxury SUV and mobile workshop van"
               width={800}
               height={600}
               priority

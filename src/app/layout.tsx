@@ -35,8 +35,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: 'Home Mechanic | Driveway Car Care & Luxury Service in Delhi NCR',
-    template: '%s | Home Mechanic',
+    default: 'DriveMechanic | Driveway Car Care & Luxury Service in Delhi NCR',
+    template: '%s | DriveMechanic',
   },
   description:
     'Book skilled mechanics at your doorstep or reserve a lift bay at our Gurugram workshop. Genuine OEM spares, photo updates on WhatsApp, upfront INR pricing & written warranty.',
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     'BMW Mercedes Audi mechanic at home',
     'battery jump start Delhi NCR',
     '24x7 emergency car mechanic',
-    'HomeMechanic',
+    'DriveMechanic',
   ],
   alternates: {
     canonical: '/',
@@ -63,13 +63,13 @@ export const metadata: Metadata = {
     locale: SITE_CONFIG.locale,
     url: SITE_CONFIG.siteUrl,
     siteName: SITE_CONFIG.brandName,
-    title: 'Home Mechanic | Driveway Car Care & Luxury Service in Delhi NCR',
+    title: 'DriveMechanic | Driveway Car Care & Luxury Service in Delhi NCR',
     description:
       'Skilled mobile vans for everyday servicing plus a dust-free Gurugram workshop for major jobs. Honest pricing, genuine spares, 4.9/5 rated.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Home Mechanic | Skilled Car Care at Your Doorstep',
+    title: 'DriveMechanic | Skilled Car Care at Your Doorstep',
     description:
       'Skip the garage lounge. Transparent INR pricing, live photo job cards & written warranty across Delhi NCR.',
   },

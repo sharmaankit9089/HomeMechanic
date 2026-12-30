@@ -25,7 +25,7 @@ export function StatsPromiseSection() {
           </ul>
 
           <div className="promise-bar">
-            <h2 className="promise-title">HomeMechanic promise</h2>
+            <h2 className="promise-title">DriveMechanic promise</h2>
             <ul className="promise-list">
               <li>
                 <ShieldCheckIcon className="icon-sm" />

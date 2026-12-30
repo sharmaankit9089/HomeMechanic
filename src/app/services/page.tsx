@@ -27,7 +27,7 @@ export default function ServicesPage() {
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Home Mechanic Services',
+    name: 'DriveMechanic Services',
     itemListElement: SERVICE_CATEGORIES.map((svc, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,

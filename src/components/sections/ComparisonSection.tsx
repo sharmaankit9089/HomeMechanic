@@ -50,7 +50,7 @@ export function ComparisonSection() {
         <div className="section-head-center">
           <p className="eyebrow">HYBRID ADVANTAGE</p>
           <h2 className="section-title">
-            Why choose <span>HomeMechanic?</span>
+            Why choose <span>DriveMechanic?</span>
           </h2>
           <p className="section-desc">
             OEM precision &amp; genuine spares — without the dealership waiting room or surprise
@@ -61,14 +61,14 @@ export function ComparisonSection() {
         <div className="table-wrap">
           <table className="compare-table">
             <caption className="visually-hidden">
-              Comparison between Local Mechanic, Authorized OEM Workshop, and HomeMechanic Hybrid
+              Comparison between Local Mechanic, Authorized OEM Workshop, and DriveMechanic Hybrid
             </caption>
             <thead>
               <tr>
                 <th scope="col">Feature</th>
                 <th scope="col">Local Mechanic</th>
                 <th scope="col">OEM Workshop</th>
-                <th scope="col" className="col-highlight">HomeMechanic Hybrid</th>
+                <th scope="col" className="col-highlight">DriveMechanic Hybrid</th>
               </tr>
             </thead>
             <tbody>

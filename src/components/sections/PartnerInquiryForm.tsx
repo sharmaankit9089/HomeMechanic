@@ -35,7 +35,7 @@ export function PartnerInquiryForm() {
 
   return (
     <form className="pillar-card stacked-form" onSubmit={handleSubmit} noValidate>
-      <h3>Become a Home Mechanic Partner</h3>
+      <h3>Become a DriveMechanic Partner</h3>
       <div className="form-row-2">
         <div className="field-group">
           <label htmlFor="p-company">Organization / RWA / Garage</label>

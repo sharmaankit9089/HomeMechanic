@@ -89,14 +89,14 @@ export function BookingModal() {
       return;
     }
 
-    const generated = `HM-${Math.floor(100000 + Math.random() * 899999)}`;
+    const generated = `DM-${Math.floor(100000 + Math.random() * 899999)}`;
     setRefCode(generated);
     setStep('success');
     announce(`Quote request confirmed for ${displayServiceTitle}. Reference ${generated}.`);
   };
 
   const waConfirmUrl = buildWhatsAppUrl(
-    `Hi Home Mechanic, quote ref ${refCode} for ${brand} ${model} (${fuel}) — ${displayServiceTitle} [${
+    `Hi DriveMechanic, quote ref ${refCode} for ${brand} ${model} (${fuel}) — ${displayServiceTitle} [${
       mode === 'workshop' ? 'Workshop Bay' : 'Doorstep Van'
     }] in ${city}. Preferred slot: ${slot}. Please share the exact quote.`
   );
@@ -106,7 +106,7 @@ export function BookingModal() {
       <div className="modal-head">
         <div>
           <p className="eyebrow">
-            {selectedPkg ? 'FREE QUOTE REQUEST' : 'HOME MECHANIC QUOTE'}
+            {selectedPkg ? 'FREE QUOTE REQUEST' : 'DRIVEMECHANIC QUOTE'}
           </p>
           <h2 id="booking-dialog-title">
             {selectedPkg ? `Get Quote · ${selectedPkg.name}` : 'Request a quote in 3 steps'}

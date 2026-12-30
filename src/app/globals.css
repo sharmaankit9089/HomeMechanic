@@ -1,5 +1,5 @@
 /* ============================================================================
-   HomeMechanic Design System — MobileMistri Color Theme
+   DriveMechanic Design System — MobileMistri Color Theme
    Exact hex tokens, flat crisp hierarchy, Outfit + Figtree via next/font
    ============================================================================ */
 
@@ -23,7 +23,7 @@
 
   /* Surfaces */
   --white: #FFFFFF;
-  --header-bg: rgba(255, 253, 248, 0.94);
+  --header-bg: rgba(41, 23, 68, 0.94);
   --soft: #F6F2FC;
   --butter: #FFF0C6;
   --butter-ink: #3D2B00;
@@ -68,10 +68,10 @@
   --r-mini: 0.5625rem;
   --r-tag: 0.4375rem;
 
-  /* Layout */
-  --container-max: 76rem;
-  --gutter: clamp(1rem, 3vw, 1.75rem);
-  --header-h: 4.9rem;
+  /* Fluid Proportional Layout — exact ~4.2% side margin ratio from mobile to 27" monitors */
+  --container-max: 100%;
+  --gutter: clamp(1rem, 4.2vw, 7rem);
+  --header-h: clamp(3.55rem, 3.35rem + 0.3vw, 3.95rem);
 }
 
 *,
@@ -125,7 +125,7 @@ textarea {
   outline-offset: 2px;
 }
 
-:where(.hero, .hybrid-banner, .membership-card, .prefooter-cta, .site-footer, .sticky-bottom-bar, .page-hero)
+:where(.site-header, .hero, .hybrid-banner, .membership-card, .prefooter-cta, .site-footer, .sticky-bottom-bar, .page-hero)
   :where(a:any-link, button, summary):focus-visible {
   outline-color: var(--sun);
 }
@@ -238,16 +238,18 @@ textarea {
   inset-block-start: 0;
   z-index: 90;
   background: var(--header-bg);
+  color: var(--hero-text);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-block-end: 1px solid var(--line);
+  border-block-end: 1px solid rgba(255, 207, 84, 0.22);
+  box-shadow: 0 6px 20px rgba(20, 10, 38, 0.22);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.9rem;
   min-block-size: var(--header-h);
 }
 
@@ -259,7 +261,7 @@ textarea {
 .header-left {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.75rem;
 }
 
 .brand-logo {
@@ -273,6 +275,11 @@ textarea {
   letter-spacing: -0.03em;
 }
 
+.site-header .brand-logo {
+  gap: 0.45rem;
+  font-size: 1.18rem;
+}
+
 .brand-mark {
   display: grid;
   place-items: center;
@@ -283,7 +290,15 @@ textarea {
   color: var(--white);
 }
 
+.site-header .brand-mark {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 0.58rem;
+  border: 1px solid rgba(255, 207, 84, 0.35);
+}
+
 .brand-mark svg { inline-size: 1.45rem; block-size: 1.45rem; }
+.site-header .brand-mark svg { inline-size: 1.2rem; block-size: 1.2rem; }
 .brand-home { color: var(--ink); }
 .brand-mech { color: var(--violet); }
 .brand-home-light { color: var(--white); }
@@ -366,36 +381,38 @@ textarea {
 .menu-button {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  min-block-size: 2.5rem;
-  padding: 0.4rem 0.75rem;
+  gap: 0.38rem;
+  min-block-size: 2.2rem;
+  padding: 0.32rem 0.68rem;
   border-radius: var(--r-btn);
-  border: 1px solid var(--line);
-  background: var(--white);
-  color: var(--ink);
+  border: 1px solid rgba(255, 207, 84, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--hero-text);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   cursor: pointer;
   anchor-name: --menu-button;
 }
+.menu-button:hover { background: rgba(255, 255, 255, 0.14); }
 
 .site-menu {
   position: fixed;
   inset: auto;
-  inset-block-start: 4.9rem;
+  inset-block-start: calc(var(--header-h) + 0.35rem);
   inset-block-start: anchor(--menu-button bottom);
   inset-inline-end: 1rem;
   inline-size: min(86dvw, 20rem);
   max-inline-size: calc(100dvw - 2rem);
-  max-block-size: calc(100dvh - 6.5rem);
+  max-block-size: calc(100dvh - 5.5rem);
   overflow: auto;
-  margin: 0.45rem 0 0;
-  padding: 0.9rem;
+  margin: 0.4rem 0 0;
+  padding: 0.85rem;
   list-style: none;
-  background: var(--white);
-  border: 1px solid var(--line);
+  background: #2F1A4E;
+  color: var(--hero-text);
+  border: 1px solid rgba(255, 207, 84, 0.28);
   border-radius: var(--r-card);
-  box-shadow: 0 14px 32px rgba(41, 23, 68, 0.14);
+  box-shadow: 0 18px 38px rgba(13, 6, 26, 0.42);
 }
 
 .site-menu:is(:popover-open, .\:popover-open) {
@@ -407,24 +424,25 @@ textarea {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.6rem 0.72rem;
+  padding: 0.44rem 0.68rem;
   border-radius: var(--r-mini);
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.2;
+  color: var(--hero-sub);
   transition: color 0.15s ease, background-color 0.15s ease;
 }
-.nav-link:hover { color: var(--violet); background: var(--soft); }
-.nav-link[aria-current="page"] { color: var(--violet); }
+.nav-link:hover { color: var(--sun); background: rgba(255, 255, 255, 0.08); }
+.nav-link[aria-current="page"] { color: var(--sun); }
 .nav-link[aria-current="page"]::after {
   content: "";
   position: absolute;
-  inset-inline: 0.72rem;
-  inset-block-end: 0.18rem;
-  block-size: 2.5px;
+  inset-inline: 0.68rem;
+  inset-block-end: 0.08rem;
+  block-size: 2px;
   border-radius: 2px;
-  background: var(--violet);
+  background: var(--sun);
 }
 
 .menu-mobile-actions {
@@ -432,10 +450,15 @@ textarea {
   gap: 0.5rem;
   margin-block-start: 0.6rem;
   padding-block-start: 0.65rem;
-  border-block-start: 1px solid var(--line);
+  border-block-start: 1px solid rgba(221, 214, 255, 0.18);
 }
 
-.header-actions { display: none; align-items: center; gap: 0.55rem; }
+.header-actions { display: none; align-items: center; gap: 0.5rem; }
+.site-header .btn-sm {
+  min-block-size: 2.15rem;
+  padding: 0.34rem 0.95rem;
+  font-size: 0.84rem;
+}
 
 .site-header.is-wide .menu-button,
 .site-header.is-wide .menu-mobile-actions { display: none; }
@@ -488,9 +511,9 @@ textarea {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.88fr);
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.92fr);
   align-items: center;
-  gap: clamp(1.8rem, 3.5vw, 3.2rem);
+  gap: clamp(1.8rem, 3.8vw, 5rem);
 }
 
 .page-hero {
@@ -541,13 +564,6 @@ textarea {
   font-weight: 600;
 }
 .breadcrumbs a:hover { text-decoration: underline; }
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.88fr);
-  align-items: center;
-  gap: clamp(1.8rem, 3.5vw, 3.2rem);
-}
 
 .hero-badges {
   display: flex;
@@ -1065,7 +1081,7 @@ textarea {
    SECTIONS & TYPOGRAPHY
    ============================================================================ */
 .section,
-section[id] { scroll-margin-top: 5.5rem; }
+section[id] { scroll-margin-top: calc(var(--header-h) + 0.75rem); }
 
 .section { padding-block: clamp(3.2rem, 6vw, 5.2rem); }
 .section-tight { padding-block: 1rem clamp(2.5rem, 5vw, 4rem); }
@@ -2118,7 +2134,7 @@ section[id] { scroll-margin-top: 5.5rem; }
 .services-popover {
   position: fixed;
   inset: auto;
-  inset-block-start: 4.8rem;
+  inset-block-start: calc(var(--header-h) + 0.35rem);
   inset-block-start: anchor(--services-nav bottom);
   inset-inline-start: 50%;
   inset-inline-start: anchor(--services-nav left);
@@ -2182,29 +2198,34 @@ section[id] { scroll-margin-top: 5.5rem; }
 .header-support-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.35rem 0.85rem 0.35rem 0.45rem;
+  gap: 0.45rem;
+  padding: 0.22rem 0.78rem 0.22rem 0.28rem;
   border-radius: var(--r-pill);
-  background: var(--plum);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 207, 84, 0.32);
   color: var(--white);
   text-decoration: none;
-  line-height: 1.15;
+  line-height: 1.1;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.header-support-link:hover { background: var(--violet-hover); }
+.header-support-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--sun);
+}
 
 .header-support-icon {
   display: grid;
   place-items: center;
-  inline-size: 2rem;
-  block-size: 2rem;
+  inline-size: 1.72rem;
+  block-size: 1.72rem;
   border-radius: 50%;
   background: var(--sun);
   color: var(--plum);
   flex-shrink: 0;
 }
 
-.header-meta-label { display: block; font-size: 0.68rem; font-weight: 600; opacity: 0.78; }
-.header-meta-value { display: block; font-size: 0.84rem; font-weight: 800; }
+.header-meta-label { display: block; font-size: 0.61rem; font-weight: 600; opacity: 0.8; line-height: 1.05; }
+.header-meta-value { display: block; font-size: 0.8rem; font-weight: 800; line-height: 1.15; }
 
 /* HomeMechanic Full-Bleed Plum Hero + Secure Login Card */
 .hm-hero {
@@ -2829,4 +2850,179 @@ section[id] { scroll-margin-top: 5.5rem; }
   border-radius: var(--r-pill);
   background: rgba(255, 207, 84, 0.16);
   border: 1px solid rgba(255, 207, 84, 0.5);
+}
+
+/* Restored Service Photo Strip & Category Hero Photos */
+.services-photo-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-block-start: 1.5rem;
+}
+
+.cat-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.78fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.cat-hero-media {
+  overflow: hidden;
+  border-radius: 3.5rem 1.25rem 3.5rem 1.25rem;
+  border: 1.5px solid rgba(255, 207, 84, 0.35);
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 18px 40px rgba(13, 6, 26, 0.38);
+}
+
+.cat-hero-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 64rem) {
+  .services-photo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cat-hero-grid { grid-template-columns: 1fr; }
+  .cat-hero-media { max-inline-size: 26rem; }
+}
+
+/* ============================================================================
+   FLUID WIDESCREEN ALIGNMENT & PROPORTIONAL RATIO (22", 24", 27" Monitors)
+   Maintains consistent ~4.2% side margins and crisp proportions everywhere
+   ============================================================================ */
+.header-inner,
+.hero-grid,
+.hm-services-layout,
+.services-photo-strip,
+.hybrid-matrix,
+.home-answer-bar,
+.dispatch-grid,
+.coverage-grid,
+.faq-grid,
+.hm-footer-grid,
+.cat-hero-grid {
+  inline-size: 100%;
+}
+
+/* Equal-height card alignment across every grid */
+.hm-services-tiles > *,
+.steps-grid > *,
+.steps-grid-3 > *,
+.six-steps-grid > *,
+.reviews-grid > *,
+.estimator-results > *,
+.catalog-items-grid > *,
+.hub-category-grid > *,
+.service-detail-grid > *,
+.pillars-grid > *,
+.assurance-seals-grid > * {
+  block-size: 100%;
+}
+
+/* Balanced hero & section proportions across 1920px (22"/24") and 2560px (27") */
+@media (min-width: 105rem) {
+  .hero {
+    padding-block: clamp(2.8rem, 3.8vw, 4.5rem);
+  }
+
+  .hero-title {
+    font-size: clamp(3.6rem, 3.2vw + 1.2rem, 5.2rem);
+  }
+
+  .hero-subtitle {
+    max-inline-size: 46ch;
+    font-size: clamp(1.08rem, 0.9rem + 0.28vw, 1.32rem);
+  }
+
+  .hero-photo-frame {
+    border-radius: 7.5rem 2rem 7.5rem 2rem;
+  }
+
+  .section {
+    padding-block: clamp(4rem, 4.2vw, 6rem);
+  }
+
+  .section-title {
+    font-size: clamp(2.25rem, 1.6vw + 1rem, 3.1rem);
+  }
+
+  .section-desc {
+    max-inline-size: 56ch;
+    font-size: clamp(1.02rem, 0.85rem + 0.2vw, 1.18rem);
+  }
+
+  .hm-services-layout {
+    grid-template-columns: minmax(0, 1.9fr) minmax(17rem, 0.65fr);
+    gap: clamp(1.75rem, 2.5vw, 3rem);
+  }
+
+  .hm-svc-tile {
+    padding: clamp(1.25rem, 1.5vw, 1.75rem) 1rem;
+  }
+
+  .hybrid-banner {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  }
+
+  .hybrid-banner-media {
+    aspect-ratio: 16 / 9;
+    min-block-size: 20rem;
+  }
+
+  .hybrid-matrix {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.68fr) minmax(0, 1fr);
+    gap: clamp(2rem, 3vw, 3.75rem);
+  }
+
+  .hybrid-phone-frame {
+    inline-size: min(100%, 21.5rem);
+  }
+
+  .hybrid-feature-card {
+    padding: clamp(1.4rem, 1.6vw, 1.85rem);
+  }
+
+  .coverage-map-card .ncr-map-svg {
+    max-block-size: 32rem;
+  }
+
+  .hm-footer-grid {
+    grid-template-columns: minmax(0, 1.55fr) repeat(5, minmax(0, 1fr));
+    gap: clamp(2rem, 2.4vw, 3.25rem);
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: clamp(1rem, 1.1vw, 1.35rem) clamp(1.25rem, 1.4vw, 1.75rem);
+    font-size: clamp(0.95rem, 0.8rem + 0.14vw, 1.08rem);
+  }
+
+  .review-card,
+  .price-pkg-card,
+  .catalog-item-card,
+  .hub-cat-card,
+  .service-detail-card,
+  .pillar-card {
+    padding: clamp(1.5rem, 1.6vw, 2rem);
+  }
+
+  .estimator-card {
+    padding: clamp(1.85rem, 2.2vw, 2.65rem);
+  }
+
+  .site-menu {
+    gap: 0.45rem;
+  }
+
+  .nav-link {
+    font-size: clamp(0.9rem, 0.78rem + 0.1vw, 1rem);
+    padding-inline: 0.82rem;
+  }
+}
+
+/* Keep sticky Cart Bar & Bottom Bar cleanly aligned with exact same edge ratio */
+.cart-float-inner {
+  inline-size: 100%;
+  max-inline-size: 100%;
 }

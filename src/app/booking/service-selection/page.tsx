@@ -8,6 +8,7 @@ import { PreFooterCta } from '@/components/sections/PreFooterCta';
 import { TrustSealsSection } from '@/components/sections/TrustSealsSection';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SERVICE_CATALOG } from '@/data/serviceCatalog';
+import { SITE_CONFIG } from '@/data/site';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
@@ -29,12 +30,12 @@ export default function ServiceSelectionPage() {
   const listSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Home Mechanic Service Selection Categories',
+    name: 'DriveMechanic Service Selection Categories',
     itemListElement: SERVICE_CATALOG.map((cat, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
       name: cat.title,
-      url: `https://homemechanic.co.in/booking/service-selection/${cat.slug}`,
+      url: `${SITE_CONFIG.siteUrl}/booking/service-selection/${cat.slug}`,
     })),
   };
 

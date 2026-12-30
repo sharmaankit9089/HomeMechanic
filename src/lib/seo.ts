@@ -107,7 +107,7 @@ export function buildLocalBusinessJsonLd(hub?: ServiceHub) {
       bestRating: 5,
       worstRating: 1,
     },
-    sameAs: Object.values(SITE_CONFIG.socials),
+    sameAs: Object.values(SITE_CONFIG.socials).length > 0 ? Object.values(SITE_CONFIG.socials) : undefined,
   };
 }
 

@@ -30,7 +30,7 @@ export function FaqSection() {
           <div className="support-photo-wrap">
             <Image
               src="/images/service-diagnostics.jpg"
-              alt="HomeMechanic certified technician holding a diagnostic tablet"
+              alt="DriveMechanic certified technician holding a diagnostic tablet"
               width={600}
               height={450}
               sizes="(max-width: 64rem) 100vw, 30vw"

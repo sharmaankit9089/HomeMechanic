@@ -84,7 +84,7 @@ export function CarBuddySection() {
             <span className="phone-avatar" aria-hidden="true">AI</span>
             <div>
               <strong>CarBuddy AI</strong>
-              <span>HomeMechanic Diagnostics · Online</span>
+              <span>DriveMechanic Diagnostics · Online</span>
             </div>
             <span className="phone-pill">24×7</span>
           </div>

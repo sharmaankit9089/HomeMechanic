@@ -38,7 +38,7 @@ export function InspectionReportModal() {
 
       <div className="report-meta">
         <div><span>Vehicle</span><strong>BMW X3 xDrive20d (DL-03-CH-4821)</strong></div>
-        <div><span>Job ID</span><strong>#HM-2026-8841</strong></div>
+        <div><span>Job ID</span><strong>#DM-2026-8841</strong></div>
         <div><span>Technician</span><strong>Rajesh Kumar · Verified</strong></div>
         <div><span>Score</span><strong className="score-good">34 / 40 Passed</strong></div>
       </div>

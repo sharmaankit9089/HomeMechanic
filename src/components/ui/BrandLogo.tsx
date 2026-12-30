@@ -8,7 +8,7 @@ export function BrandLogo({ variant = 'light' }: BrandLogoProps) {
   const isDarkBg = variant === 'dark';
 
   return (
-    <Link href="/" className="brand-logo" aria-label="HomeMechanic Home">
+    <Link href="/" className="brand-logo" aria-label="DriveMechanic Home">
       <span className="brand-mark" aria-hidden="true">
         <svg
           viewBox="0 0 24 24"
@@ -24,7 +24,7 @@ export function BrandLogo({ variant = 'light' }: BrandLogoProps) {
         </svg>
       </span>
       <span className="brand-text">
-        <span className={isDarkBg ? 'brand-home-light' : 'brand-home'}>Home</span>
+        <span className={isDarkBg ? 'brand-home-light' : 'brand-home'}>Drive</span>
         <span className={isDarkBg ? 'brand-mech-sun' : 'brand-mech'}>Mechanic</span>
       </span>
     </Link>

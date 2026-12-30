@@ -52,7 +52,7 @@ export function SiteHeader() {
     <header ref={headerRef} className={isWide ? 'site-header is-wide' : 'site-header'}>
       <div className="header-inner container">
         <div className="header-left">
-          <BrandLogo variant="light" />
+          <BrandLogo variant="dark" />
         </div>
 
         <nav className="site-nav" aria-label="Primary">
@@ -154,7 +154,7 @@ export function SiteHeader() {
               >
                 Get Quote
               </button>
-              <a href={`tel:${SITE_CONFIG.phoneNumber}`} className="btn btn-plum btn-full">
+              <a href={`tel:${SITE_CONFIG.phoneNumber}`} className="btn btn-ghost-light btn-full">
                 Call {SITE_CONFIG.phoneDisplay}
               </a>
             </li>
@@ -164,7 +164,7 @@ export function SiteHeader() {
         <div className="header-actions">
           <button
             type="button"
-            className="btn btn-outline-plum btn-sm"
+            className="btn btn-sun btn-sm"
             onClick={() => openBooking()}
           >
             Get Quote

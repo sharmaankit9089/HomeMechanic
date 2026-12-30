@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'HomeMechanic — Doorstep Car Mechanic & Luxury Auto Care in Delhi NCR';
+export const alt = 'DriveMechanic — Doorstep Car Mechanic & Luxury Auto Care in Delhi NCR';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -36,10 +36,10 @@ export default function OpenGraphImage() {
               color: '#FFCF54',
             }}
           >
-            H
+            D
           </div>
           <div style={{ fontSize: '38px', fontWeight: 800, display: 'flex' }}>
-            <span>Home</span>
+            <span>Drive</span>
             <span style={{ color: '#FFCF54' }}>Mechanic</span>
           </div>
         </div>

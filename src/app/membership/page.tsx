@@ -11,7 +11,7 @@ export const metadata = buildPageMetadata({
   description:
     'Unlimited 24×7 roadside assistance, member discounts on repairs, 1 free 40-point annual inspection, and priority dispatch. Request a custom annual plan quote.',
   path: '/membership',
-  keywords: ['car care membership India', 'roadside assistance annual plan Delhi NCR', 'Home Mechanic Care+'],
+  keywords: ['car care membership India', 'roadside assistance annual plan Delhi NCR', 'DriveMechanic Care+'],
 });
 
 const BENEFITS = [
@@ -25,7 +25,7 @@ export default function MembershipPage() {
   const offerSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: 'Home Mechanic Care+ Annual Membership',
+    name: 'DriveMechanic Care+ Annual Membership',
     description:
       'Annual roadside assistance and car care membership covering unlimited rescue, member savings, and 1 free 40-point inspection.',
     provider: { '@id': `${SITE_CONFIG.siteUrl}/#autorepair` },

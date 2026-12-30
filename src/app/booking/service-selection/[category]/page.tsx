@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       `${data.title} Delhi NCR`,
       `${data.title} Gurugram`,
       `doorstep ${data.title.toLowerCase()}`,
-      `Home Mechanic ${data.title.toLowerCase()}`,
+      `DriveMechanic ${data.title.toLowerCase()}`,
     ],
   });
 }
@@ -75,19 +76,31 @@ export default async function ServiceCategoryPage({ params }: CategoryPageProps)
       />
 
       <section className="page-hero">
-        <div className="container">
-          <ol className="breadcrumbs" aria-label="Breadcrumb">
-            <li><Link href="/">Home</Link></li>
-            <li aria-hidden="true">›</li>
-            <li><Link href="/booking/service-selection">Service Selection</Link></li>
-            <li aria-hidden="true">›</li>
-            <li aria-current="page">{data.title}</li>
-          </ol>
-          <p className="eyebrow eyebrow-sun">{data.eyebrow}</p>
-          <h1 className="page-hero-title">
-            <em>{data.heroHighlight}</em> Options
-          </h1>
-          <p className="page-hero-desc">{data.description}</p>
+        <div className="container cat-hero-grid">
+          <div>
+            <ol className="breadcrumbs" aria-label="Breadcrumb">
+              <li><Link href="/">Home</Link></li>
+              <li aria-hidden="true">›</li>
+              <li><Link href="/booking/service-selection">Service Selection</Link></li>
+              <li aria-hidden="true">›</li>
+              <li aria-current="page">{data.title}</li>
+            </ol>
+            <p className="eyebrow eyebrow-sun">{data.eyebrow}</p>
+            <h1 className="page-hero-title">
+              <em>{data.heroHighlight}</em> Options
+            </h1>
+            <p className="page-hero-desc">{data.description}</p>
+          </div>
+          <div className="cat-hero-media">
+            <Image
+              src={data.heroImage}
+              alt={`${data.title} by DriveMechanic`}
+              width={640}
+              height={480}
+              priority
+              sizes="(max-width: 64rem) 100vw, 34vw"
+            />
+          </div>
         </div>
       </section>
 

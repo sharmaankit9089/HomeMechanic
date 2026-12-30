@@ -52,7 +52,7 @@ export function CoverageMapSection() {
             className="ncr-map-svg"
             viewBox="0 0 520 380"
             role="img"
-            aria-label="Interactive coverage map of Delhi NCR highlighting HomeMechanic hubs"
+            aria-label="Interactive coverage map of Delhi NCR highlighting DriveMechanic hubs"
           >
             <rect width="520" height="380" rx="18" fill="#F6F2FC" />
             <circle cx="255" cy="185" r="155" fill="none" stroke="#EAE5EF" strokeWidth="1.5" strokeDasharray="5 7" />

@@ -8,9 +8,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 export const metadata = buildPageMetadata({
   title: 'How We Work — 6-Step Doorstep Car Service Process',
   description:
-    'Discover Home Mechanic’s 6-step VIN-based doorstep car service workflow and 4 quality, hygiene & eco-friendly safety pillars across Delhi NCR.',
+    'Discover DriveMechanic’s 6-step VIN-based doorstep car service workflow and 4 quality, hygiene & eco-friendly safety pillars across Delhi NCR.',
   path: '/how-it-works',
-  keywords: ['how Home Mechanic works', 'doorstep car service process', '90 minute car service Delhi NCR'],
+  keywords: ['how DriveMechanic works', 'doorstep car service process', '90 minute car service Delhi NCR'],
 });
 
 const SIX_STEPS = [

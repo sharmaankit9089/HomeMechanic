@@ -4,6 +4,7 @@ import { CoverageMapSection } from '@/components/sections/CoverageMapSection';
 import { FaqSection } from '@/components/sections/FaqSection';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { HowItWorksSection } from '@/components/sections/HowItWorksSection';
+import { HybridBannerSection } from '@/components/sections/HybridBannerSection';
 import { LiveDispatchSection } from '@/components/sections/LiveDispatchSection';
 import { PreFooterCta } from '@/components/sections/PreFooterCta';
 import { PriceEstimatorSection } from '@/components/sections/PriceEstimatorSection';
@@ -21,6 +22,7 @@ export default function HomePage() {
       <JsonLd data={buildFaqJsonLd(FAQ_ITEMS)} />
       <HeroSection />
       <ServicesGridSection />
+      <HybridBannerSection />
       <BrandsSection />
       <TrustSealsSection />
       <WhyHomeMechanicSection />

@@ -1,14 +1,40 @@
 import type { NavItem } from '@/types';
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://homemechanic.co.in').replace(/\/+$/, '');
+function resolveSiteUrl(): string {
+  const candidates = [
+    process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : undefined,
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+    'https://drivemechanic.in',
+  ];
+
+  for (const raw of candidates) {
+    if (!raw) continue;
+    const cleaned = raw.trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, '');
+    if (!cleaned || cleaned.includes('<') || cleaned.includes('>')) continue;
+    const normalized = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`;
+    try {
+      const parsed = new URL(normalized);
+      return parsed.origin;
+    } catch {
+      continue;
+    }
+  }
+
+  return 'https://drivemechanic.in';
+}
+
+const siteUrl = resolveSiteUrl();
 const phoneNumber = process.env.NEXT_PUBLIC_PHONE_NUMBER || '+919650061347';
 const phoneDisplay = process.env.NEXT_PUBLIC_PHONE_DISPLAY || '+91 96500 61347';
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919650061347';
 const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'info@mobilemistri.com';
 
 export const SITE_CONFIG = {
-  brandName: 'Home Mechanic',
-  legalName: 'Unibox Motor Tech private Limited',
+  brandName: 'DriveMechanic',
+  legalName: 'DriveMechanic',
   tagline: 'Garage-grade care, delivered to your driveway',
   siteUrl,
   locale: 'en_IN',
@@ -43,19 +69,14 @@ export const SITE_CONFIG = {
   },
   workshopAddress: {
     label: 'Service Hub & Paint Booth',
-    streetAddress: 'Home Mechanic Legacy Automotive, Ullahawas, Sector 61',
+    streetAddress: 'DriveMechanic Legacy Automotive, Ullahawas, Sector 61',
     addressLocality: 'Gurugram',
     addressRegion: 'HR',
     postalCode: '122098',
     addressCountry: 'IN',
   },
   hoursLabel: 'Mon–Fri: 10AM – 7PM · Sat–Sun: 10AM – 6PM',
-  socials: {
-    facebook: 'https://www.facebook.com/homemechanicdoorstepcarservicing/',
-    instagram: 'https://www.instagram.com/homemechanicindia/',
-    youtube: 'https://www.youtube.com/@homemechanicindia',
-    linkedin: 'https://www.linkedin.com/company/home-mechanic74/',
-  },
+  socials: {} as Record<string, string>,
   navItems: [
     { href: '/', label: 'Home' },
     { href: '/how-it-works', label: 'How We Work' },
@@ -69,7 +90,7 @@ export function buildWhatsAppUrl(message: string): string {
 }
 
 export const DEFAULT_WA_URL = buildWhatsAppUrl(
-  'Hi Home Mechanic, I would like a quote for my car.'
+  'Hi DriveMechanic, I would like a quote for my car.'
 );
 
 export const SOS_WA_URL = buildWhatsAppUrl(

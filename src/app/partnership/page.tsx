@@ -8,9 +8,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 export const metadata = buildPageMetadata({
   title: 'Our Partners — Fleet, RWA & OEM Collaborations',
   description:
-    'Partner with Home Mechanic for corporate car fleets, gated residential communities (RWAs), OEM spare supplies, and certified hybrid workshops across Delhi NCR.',
+    'Partner with DriveMechanic for corporate car fleets, gated residential communities (RWAs), OEM spare supplies, and certified hybrid workshops across Delhi NCR.',
   path: '/partnership',
-  keywords: ['Home Mechanic partners', 'corporate fleet car service Delhi NCR', 'RWA doorstep car wash'],
+  keywords: ['DriveMechanic partners', 'corporate fleet car service Delhi NCR', 'RWA doorstep car wash'],
 });
 
 const PARTNER_PROGRAMS = [

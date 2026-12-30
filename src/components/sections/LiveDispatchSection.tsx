@@ -49,7 +49,7 @@ export function LiveDispatchSection() {
           />
           <div className="dispatch-overlay-pill">
             <span className="pulse-dot" aria-hidden="true" />
-            <span>JOB CARD · #HM-8841</span>
+            <span>JOB CARD · #DM-8841</span>
           </div>
           <div className="dispatch-tech-card">
             <span className="tech-avatar" aria-hidden="true">RK</span>

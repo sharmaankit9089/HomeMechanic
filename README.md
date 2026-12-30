@@ -1,6 +1,6 @@
-# HomeMechanic — Production Next.js Application
+# DriveMechanic — Production Next.js Application
 
-Production-ready **Next.js 15 (App Router) + React 19 + TypeScript** website for **HomeMechanic** (`Unibox Motor Tech Private Limited`), combining InstantMechanic's service/roadside UX flow, HomeMechanic's hybrid doorstep + workshop positioning & luxury credentials, and MobileMistri's royal-plum / electric-violet / golden-yellow design system.
+Production-ready **Next.js 15 (App Router) + React 19 + TypeScript** website for **DriveMechanic**, combining InstantMechanic's service/roadside UX flow, hybrid doorstep + workshop positioning & luxury credentials, and MobileMistri's royal-plum / electric-violet / golden-yellow design system.
 
 ## Architecture Overview
 
@@ -48,7 +48,7 @@ src/
 Copy `.env.example` to `.env.local` (or configure in Vercel Project Settings):
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://homemechanic.co.in
+NEXT_PUBLIC_SITE_URL=https://drivemechanic.in
 NEXT_PUBLIC_PHONE_NUMBER=+919650061347
 NEXT_PUBLIC_PHONE_DISPLAY=+91 96500 61347
 NEXT_PUBLIC_WHATSAPP_NUMBER=919650061347

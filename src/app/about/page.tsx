@@ -8,9 +8,9 @@ import { SITE_CONFIG } from '@/data/site';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
-  title: 'About HomeMechanic — India’s Hybrid Car Service Platform',
+  title: 'About DriveMechanic — India’s Hybrid Car Service Platform',
   description:
-    'Learn how HomeMechanic (Unibox Motor Tech Pvt. Ltd.) combines tech-enabled doorstep mobile workshop vans with our Sector 61 Gurugram luxury automotive facility.',
+    'Learn how DriveMechanic combines tech-enabled doorstep mobile workshop vans with our Sector 61 Gurugram luxury automotive facility.',
   path: '/about',
 });
 
@@ -50,7 +50,7 @@ export default function AboutPage() {
             <li aria-hidden="true">›</li>
             <li aria-current="page">About Us</li>
           </ol>
-          <p className="eyebrow eyebrow-sun">{SITE_CONFIG.legalName}</p>
+          <p className="eyebrow eyebrow-sun">{SITE_CONFIG.brandName}</p>
           <h1 className="page-hero-title">
             Built for owners who value <em>time &amp; craft.</em>
           </h1>
